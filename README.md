@@ -33,6 +33,30 @@ clsBluebird( ns );
 
 The above patches the "global" instance of bluebird. So anywhere else in the same app that calls `require('bluebird')` will get the patched version (assuming npm resolves to the same file).
 
+### Multiple Namespace Support
+
+cls-bluebird now supports multiple namespaces per Promise instance. You can call `clsBluebird()` multiple times with different namespaces, and they will all be tracked:
+
+```js
+var cls = require('continuation-local-storage');
+var ns1 = cls.createNamespace('namespace1');
+var ns2 = cls.createNamespace('namespace2');
+
+var Promise = require('bluebird');
+var clsBluebird = require('cls-bluebird');
+
+// First patch with namespace1
+clsBluebird(ns1);
+
+// Second patch with namespace2 (adds to existing patch)
+clsBluebird(ns2);
+
+// Both namespaces are now tracked for the same Promise instance
+// Callbacks will be bound to the current CLS context at execution time
+```
+
+**Important**: Multiple calls with the same namespace are ignored, preventing duplicate patching.
+
 ### Patching a particular instance of Bluebird
 
 So as not to alter the "global" instance of bluebird, it's recommended to first create a independent instance of the Bluebird constructor before patching, and pass it to cls-bluebird.
@@ -47,6 +71,23 @@ clsBluebird( ns, Promise );
 ```
 
 (see [Promise.getNewLibraryCopy()](http://bluebirdjs.com/docs/api/promise.getnewlibrarycopy.html) docs on Bluebird website)
+
+### Utility Functions
+
+cls-bluebird provides several utility functions for checking patch status:
+
+```js
+var clsBluebird = require('cls-bluebird');
+
+// Check if a Promise constructor has been patched
+var isPatched = clsBluebird.isPatched(Promise);
+
+// Get the namespaces associated with a patched Promise
+var namespaces = clsBluebird.getNamespaces(Promise);
+
+// Get the complete registry of all patched Promises
+var registry = clsBluebird.getRegistry();
+```
 
 ### Nature of patching
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.0
+
+* **NEW**: Support for multiple namespaces per Promise instance
+* **NEW**: Prevent multiple patching of the same Promise constructor
+* **NEW**: Global registry to track patched promises and their namespaces
+* **NEW**: Utility functions: `isPatched()`, `getNamespaces()`, `getRegistry()`
+* **IMPROVEMENT**: All shim functions now support multiple namespaces
+* **IMPROVEMENT**: Better security against duplicate patching
+* **IMPROVEMENT**: Maintains backward compatibility with single namespace usage
+
 ## 2.1.0
 
 * Fix: `Promise.coroutine.addYieldHandler()` is maintained
