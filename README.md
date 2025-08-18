@@ -145,6 +145,17 @@ This means:
 1. If the `yield`-ed expression loses CLS context, the original CLS context will be restored after the `yield`.
 2. Any code before the `yield` which changes CLS context will only be effective until the next `yield`.
 
+#### Framework Integration
+
+cls-bluebird now includes enhanced CLS context preservation for methods commonly used in frameworks like Sequelize:
+
+- **`.tap()`** - Commonly used in Sequelize `afterFind` hooks
+- **`.finally()` / `.lastly()`** - Cleanup and finalization methods
+- **`.done()`** - Final promise handling
+- **`.asCallback()`** - Node.js callback conversion
+
+These methods now properly preserve CLS context, resolving issues where hooks would lose access to request-scoped data.
+
 #### Global error handlers
 
 `Promise.onPossiblyUnhandledRejection()` and `Promise.onUnhandledRejectionHandled()` allow you to attach global handlers to intercept unhandled rejections.

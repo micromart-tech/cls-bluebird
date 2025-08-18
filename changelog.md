@@ -9,6 +9,8 @@
 * **IMPROVEMENT**: All shim functions now support multiple namespaces
 * **IMPROVEMENT**: Better security against duplicate patching
 * **IMPROVEMENT**: Maintains backward compatibility with single namespace usage
+* **FIX**: Enhanced CLS context preservation for `.tap()`, `.finally()`, `.lastly()`, `.done()`, and `.asCallback()` methods
+* **FIX**: Resolves CLS context loss in Sequelize `afterFind` hooks and similar framework scenarios
 
 ## 2.1.0
 
